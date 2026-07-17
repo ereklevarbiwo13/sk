@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="jumbotron hero rounded mb-4">
+  <h1 class="display-4">Skema</h1>
+  <p class="lead">ელექტრონული კომპონენტების ონლაინ მაღაზია სკოლისთვის</p>
+  <form class="form-inline" method="get">
+    <input class="form-control mr-2" type="search" name="search" value="{{ query }}" placeholder="ძებნა კომპონენტის სახელით">
+    <button class="btn btn-light" type="submit">ძებნა</button>
+  </form>
+</div>
+
+<div class="row">
+  {% for product in products %}
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text text-muted">{{ product.specs }}</p>
+        <h4 class="text-primary">{{ product.price }} ₾</h4>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <form method="post" action="{{ url_for('add_to_cart') }}">
+          <input type="hidden" name="product_id" value="{{ product.id }}">
+          <button class="btn btn-primary btn-block" type="submit">კალათაში დამატება</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-warning">არ მოიძებნა matching პროდუქტი.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
